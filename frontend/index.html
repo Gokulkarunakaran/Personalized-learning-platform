@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Personalized Learning Platform</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+            <body>
+                <header>
+                    <h1>AI-Based personalized Learning Platform</h1>
+                    <p>Learn from your own notes</p>
+                </header>
+                <main>
+        <section id="notesSection">
+            <h2>My Notes</h2>
+            <input id="noteTitle" placeholder="Note title">
+            <textarea id="noteContent" placeholder="Paste your study notes here"></textarea>
+            <button id="addNoteBtn">Add Note</button>
+            <div id="notesList"></div>
+        </section>
+        <section id="askSection">
+            <h2>Ask Question</h2>
+            <input id="questionInput" placeholder="Ask from your notes">
+            <button id="askBtn">Ask</button>
+            <div id="answerBox"></div>
+        </section>
+<section id="quizSection">
+            <h2>Adaptive Quiz</h2>
+            <p id="quizLevel">Level: Easy</p>
+            <p id="quizQuestion">Click Start Quiz</p>
+            <div id="quizOptions"></div>
+            <button id="startQuizBtn">Start Quiz</button>
+            <p id="quizResult"></p>
+        </section>
+        <section id="progressSection">
+            <h2>My Progress</h2>
+            <p id="progressText">Quiz score: 0 / 0</p>
+            <div class="progressOuter">
+                <div id="progressBar"></div>
+            </div>
+        </section>
+    </main>
+                <script src="script.js"></script>
+            </body>
+</html>

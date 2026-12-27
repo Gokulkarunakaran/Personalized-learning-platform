@@ -1,0 +1,160 @@
+const titleInput = document.getElementById("noteTitle");
+const contentInput = document.getElementById("noteContent");
+const addBtn = document.getElementById("addNoteBtn");
+const notesList = document.getElementById("notesList");
+
+let notes = JSON.parse(localStorage.getItem("notes")) || [];
+
+function showNotes() {
+    notesList.innerHTML = "";
+    notes.forEach(function (note) {
+        const noteDiv = document.createElement("div");
+        noteDiv.innerHTML = "<h3>" + note.title + "</h3><p>" + note.content + "</p>";
+        notesList.appendChild(noteDiv);
+    });
+}
+
+addBtn.addEventListener("click", function () {
+    const title = titleInput.value;
+    const content = contentInput.value;
+
+    if (title === "" || content === "") {
+        alert("Please fill title and notes");
+        return;
+    }
+
+    notes.push({ title: title, content: content });
+    localStorage.setItem("notes", JSON.stringify(notes));
+    fetch("http://localhost:3000/notes", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ title: title, content: content })
+    });
+    showNotes();
+
+    titleInput.value = "";
+    contentInput.value = "";
+});
+
+showNotes();
+const questionInput = document.getElementById("questionInput");
+const askBtn = document.getElementById("askBtn");
+const answerBox = document.getElementById("answerBox");
+
+askBtn.addEventListener("click", function () {
+    const question = questionInput.value.toLowerCase();
+    const keywords = question.split(" ").filter(function (word) {
+        return word.length > 2;
+    });
+
+    let bestSentence = "";
+    let bestTitle = "";
+    let bestScore = 0;
+
+    notes.forEach(function (note) {
+        const sentences = note.content.split(".");
+        sentences.forEach(function (sentence) {
+            let score = 0;
+            keywords.forEach(function (word) {
+                if (sentence.toLowerCase().includes(word)) {
+                    score = score + 1;
+                }
+            });
+
+            if (score > bestScore) {
+                bestScore = score;
+                bestSentence = sentence;
+                bestTitle = note.title;
+            }
+        });
+    });
+
+    if (bestScore === 0) {
+        answerBox.innerHTML = "<p>This topic is not covered in your notes.</p>";
+    } else {
+        answerBox.innerHTML = "<h3>Answer</h3><p>" + bestSentence.trim() + ".</p><p><b>Evidence:</b> " + bestTitle + "</p>";
+    }
+});
+const quizLevel = document.getElementById("quizLevel");
+const quizQuestion = document.getElementById("quizQuestion");
+const quizOptions = document.getElementById("quizOptions");
+const startQuizBtn = document.getElementById("startQuizBtn");
+const quizResult = document.getElementById("quizResult");
+
+const questions = {
+    easy: {
+        question: "What does DBMS store data in?",
+        options: ["Tables", "Images", "Videos", "Songs"],
+        answer: 0
+    },
+    medium: {
+        question: "Which language is used to query a database?",
+        options: ["HTML", "SQL", "CSS", "Python"],
+        answer: 1
+    },
+    hard: {
+        question: "Which normal form removes transitive dependency?",
+        options: ["1NF", "2NF", "3NF", "BCNF"],
+        answer: 2
+    }
+};
+
+let level = "easy";
+
+function showQuiz() {
+    const q = questions[level];
+    quizLevel.textContent = "Level: " + level;
+    quizQuestion.textContent = q.question;
+    quizOptions.innerHTML = "";
+
+    q.options.forEach(function (option, index) {
+        const btn = document.createElement("button");
+        btn.textContent = option;
+        btn.style.margin = "5px";
+        btn.addEventListener("click", function () {
+            if (index === q.answer) {
+                quizResult.textContent = "Correct!";
+                correctCount = correctCount + 1;
+                totalCount = totalCount + 1;
+                updateProgress();
+                if (level === "easy") level = "medium";
+                else if (level === "medium") level = "hard";
+            } else {
+                quizResult.textContent = "Wrong. Try again.";
+                totalCount = totalCount + 1;
+                updateProgress();
+                if (level === "hard") level = "medium";
+                else if (level === "medium") level = "easy";
+            }
+            showQuiz();
+        });
+        quizOptions.appendChild(btn);
+    });
+}
+
+startQuizBtn.addEventListener("click", showQuiz);
+const progressText = document.getElementById("progressText");
+const progressBar = document.getElementById("progressBar");
+let correctCount = 0;
+let totalCount = 0;
+
+function updateProgress() {
+    progressText.textContent = "Quiz score: " + correctCount + " / " + totalCount;
+    let percent = 0;
+    if (totalCount > 0) {
+        percent = (correctCount / totalCount) * 100;
+    }
+    progressBar.style.width = percent + "%";
+}
+function loadNotesFromBackend() {
+    fetch("http://localhost:3000/notes")
+        .then(function (response) {
+            return response.json();
+        })
+        .then(function (data) {
+            notes = data;
+            showNotes();
+        });
+}
+
+loadNotesFromBackend();
