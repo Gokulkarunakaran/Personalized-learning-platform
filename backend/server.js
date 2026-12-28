@@ -58,6 +58,19 @@ app.delete("/notes/:id", function (req, res) {
         }
     );
 });
+app.put("/notes/:id", function (req, res) {
+    db.query(
+        "UPDATE notes SET title = ?, content = ? WHERE id = ?",
+        [req.body.title, req.body.content, req.params.id],
+        function (err, result) {
+            if (err) {
+                res.json({ error: err.message });
+            } else {
+                res.json({ message: "Note updated" });
+            }
+        }
+    );
+});
 app.listen(3000, function () {
     console.log("Server running on http://localhost:3000");
 });

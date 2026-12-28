@@ -16,6 +16,12 @@ function showNotes() {
             deleteNote(note.id);
         };
         noteDiv.appendChild(deleteBtn);
+        const editBtn = document.createElement("button");
+        editBtn.textContent = "Edit";
+        editBtn.onclick = function () {
+            editNote(note);
+        };
+        noteDiv.appendChild(editBtn);
         notesList.appendChild(noteDiv);
     });
 }
@@ -167,6 +173,23 @@ loadNotesFromBackend();
 function deleteNote(id) {
     fetch("http://localhost:3000/notes/" + id, {
         method: "DELETE"
+    }).then(function () {
+        loadNotesFromBackend();
+    });
+}
+function editNote(note) {
+    const newTitle = prompt("Edit title", note.title);
+    if (newTitle === null) {
+        return;
+    }
+    const newContent = prompt("Edit content", note.content);
+    if (newContent === null) {
+        return;
+    }
+    fetch("http://localhost:3000/notes/" + note.id, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ title: newTitle, content: newContent })
     }).then(function () {
         loadNotesFromBackend();
     });
