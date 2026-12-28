@@ -3,20 +3,14 @@ const express = require("express");
 const cors = require("cors");
 const mysql = require("mysql2");
 
-const db = mysql.createConnection({
+const db = mysql.createPool({
     host: "localhost",
     user: "root",
     password: process.env.DB_PASSWORD,
-    database: "learning_platform"
+    database: "learning_platform",allowPublicKeyRetrieval: true
 });
 
-db.connect(function (err) {
-    if (err) {
-        console.log("MySQL error", err);
-    } else {
-        console.log("MySQL connected");
-    }
-});
+console.log("MySQL pool ready");
 
 const app = express();
 app.use(cors());
@@ -51,7 +45,19 @@ app.post("/notes", function (req, res) {
         }
     );
 });
-
+app.delete("/notes/:id", function (req, res) {
+    db.query(
+        "DELETE FROM notes WHERE id = ?",
+        [req.params.id],
+        function (err, result) {
+            if (err) {
+                res.json({ error: err.message });
+            } else {
+                res.json({ message: "Note deleted" });
+            }
+        }
+    );
+});
 app.listen(3000, function () {
     console.log("Server running on http://localhost:3000");
 });

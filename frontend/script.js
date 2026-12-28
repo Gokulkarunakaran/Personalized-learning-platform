@@ -10,6 +10,12 @@ function showNotes() {
     notes.forEach(function (note) {
         const noteDiv = document.createElement("div");
         noteDiv.innerHTML = "<h3>" + note.title + "</h3><p>" + note.content + "</p>";
+        const deleteBtn = document.createElement("button");
+        deleteBtn.textContent = "Delete";
+        deleteBtn.onclick = function () {
+            deleteNote(note.id);
+        };
+        noteDiv.appendChild(deleteBtn);
         notesList.appendChild(noteDiv);
     });
 }
@@ -158,3 +164,10 @@ function loadNotesFromBackend() {
 }
 
 loadNotesFromBackend();
+function deleteNote(id) {
+    fetch("http://localhost:3000/notes/" + id, {
+        method: "DELETE"
+    }).then(function () {
+        loadNotesFromBackend();
+    });
+}
