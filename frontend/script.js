@@ -5,9 +5,10 @@ const notesList = document.getElementById("notesList");
 
 let notes = JSON.parse(localStorage.getItem("notes")) || [];
 
-function showNotes() {
+function showNotes(list) {
+    const showList = list || notes;
     notesList.innerHTML = "";
-    notes.forEach(function (note) {
+    showList.forEach(function (note) {
         const noteDiv = document.createElement("div");
         noteDiv.innerHTML = "<h3>" + note.title + "</h3><p>" + note.content + "</p>";
         const deleteBtn = document.createElement("button");
@@ -194,3 +195,12 @@ function editNote(note) {
         loadNotesFromBackend();
     });
 }
+const searchInput = document.getElementById("searchInput");
+searchInput.addEventListener("input", function () {
+    const word = searchInput.value.toLowerCase();
+    const result = notes.filter(function (note) {
+        return note.title.toLowerCase().includes(word) ||
+            note.content.toLowerCase().includes(word);
+    });
+    showNotes(result);
+});
