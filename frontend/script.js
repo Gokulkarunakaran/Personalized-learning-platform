@@ -251,3 +251,8 @@ clearAllBtn.onclick = function () {
         loadNotesFromBackend();
     });
 };
+const copyBtn = document.getElementById("copyBtn");
+copyBtn.onclick = function () {
+    navigator.clipboard.writeText(answerBox.textContent);
+    copyBtn.textContent = "Copied!";
+};
