@@ -15,6 +15,9 @@ function showNotes(list) {
         const dateText = document.createElement("p");
         dateText.textContent = note.created_at ? new Date(note.created_at).toLocaleString() : "";
         noteDiv.appendChild(dateText);
+        const wordText = document.createElement("p");
+        wordText.textContent = "Words: " + note.content.trim().split(/\s+/).length;
+        noteDiv.appendChild(wordText);
         const deleteBtn = document.createElement("button");
         deleteBtn.textContent = "Delete";
         deleteBtn.onclick = function () {
