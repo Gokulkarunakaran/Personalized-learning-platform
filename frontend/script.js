@@ -278,3 +278,18 @@ downloadBtn.onclick = function () {
     link.download = "my-notes.txt";
     link.click();
 };
+const fileInput = document.getElementById("fileInput");
+fileInput.onchange = function () {
+    const file = fileInput.files[0];
+    const reader = new FileReader();
+    reader.onload = function () {
+        fetch("http://localhost:3000/notes", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ title: file.name, content: reader.result })
+        }).then(function () {
+            loadNotesFromBackend();
+        });
+    };
+    reader.readAsText(file);
+};
