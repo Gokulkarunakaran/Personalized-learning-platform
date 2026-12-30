@@ -71,6 +71,15 @@ app.put("/notes/:id", function (req, res) {
         }
     );
 });
+app.delete("/notes", function (req, res) {
+    db.query("DELETE FROM notes", function (err, result) {
+        if (err) {
+            res.json({ error: err.message });
+        } else {
+            res.json({ message: "All notes deleted" });
+        }
+    });
+});
 app.listen(3000, function () {
     console.log("Server running on http://localhost:3000");
 });

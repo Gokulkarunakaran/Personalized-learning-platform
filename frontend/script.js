@@ -236,3 +236,15 @@ noteQuizBtn.onclick = function () {
         quizOptions.appendChild(optionBtn);
     });
 };
+const clearAllBtn = document.getElementById("clearAllBtn");
+clearAllBtn.onclick = function () {
+    const sure = confirm("Delete all notes?");
+    if (!sure) {
+        return;
+    }
+    fetch("http://localhost:3000/notes", {
+        method: "DELETE"
+    }).then(function () {
+        loadNotesFromBackend();
+    });
+};
