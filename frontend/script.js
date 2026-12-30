@@ -172,6 +172,10 @@ function loadNotesFromBackend() {
 
 loadNotesFromBackend();
 function deleteNote(id) {
+    const sure = confirm("Delete this note?");
+    if (!sure) {
+        return;
+    }
     fetch("http://localhost:3000/notes/" + id, {
         method: "DELETE"
     }).then(function () {
