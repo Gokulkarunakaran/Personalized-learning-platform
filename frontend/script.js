@@ -7,6 +7,7 @@ let notes = JSON.parse(localStorage.getItem("notes")) || [];
 
 function showNotes(list) {
     const showList = list || notes;
+    document.getElementById("noteCount").textContent = "Total notes: " + notes.length;
     notesList.innerHTML = "";
     showList.forEach(function (note) {
         const noteDiv = document.createElement("div");
