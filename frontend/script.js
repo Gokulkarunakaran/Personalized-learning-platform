@@ -266,3 +266,15 @@ sortBtn.onclick = function () {
     });
     showNotes();
 };
+const downloadBtn = document.getElementById("downloadBtn");
+downloadBtn.onclick = function () {
+    let text = "";
+    notes.forEach(function (note) {
+        text = text + note.title + "\n" + note.content + "\n\n";
+    });
+    const blob = new Blob([text], { type: "text/plain" });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = "my-notes.txt";
+    link.click();
+};
