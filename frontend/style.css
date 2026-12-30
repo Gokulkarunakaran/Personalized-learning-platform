@@ -58,3 +58,12 @@ section {
     background-color: #22c55e;
     border-radius: 10px;
 }
+body.dark {
+    background: #111827;
+    color: white;
+}
+
+body.dark section {
+    background: #1f2937;
+    color: white;
+}
