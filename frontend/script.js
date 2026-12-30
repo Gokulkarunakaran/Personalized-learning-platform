@@ -12,6 +12,9 @@ function showNotes(list) {
     showList.forEach(function (note) {
         const noteDiv = document.createElement("div");
         noteDiv.innerHTML = "<h3>" + note.title + "</h3><p>" + note.content + "</p>";
+        const dateText = document.createElement("p");
+        dateText.textContent = note.created_at ? new Date(note.created_at).toLocaleString() : "";
+        noteDiv.appendChild(dateText);
         const deleteBtn = document.createElement("button");
         deleteBtn.textContent = "Delete";
         deleteBtn.onclick = function () {
