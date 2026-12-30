@@ -256,3 +256,10 @@ copyBtn.onclick = function () {
     navigator.clipboard.writeText(answerBox.textContent);
     copyBtn.textContent = "Copied!";
 };
+const sortBtn = document.getElementById("sortBtn");
+sortBtn.onclick = function () {
+    notes.sort(function (a, b) {
+        return a.title.localeCompare(b.title);
+    });
+    showNotes();
+};
