@@ -213,3 +213,26 @@ const darkBtn = document.getElementById("darkBtn");
 darkBtn.onclick = function () {
     document.body.classList.toggle("dark");
 };
+const noteQuizBtn = document.getElementById("noteQuizBtn");
+noteQuizBtn.onclick = function () {
+    if (notes.length < 2) {
+        quizResult.textContent = "Add at least 2 notes first";
+        return;
+    }
+    const randomIndex = Math.floor(Math.random() * notes.length);
+    const correctNote = notes[randomIndex];
+    quizQuestion.textContent = "Which note is this? " + correctNote.content;
+    quizOptions.innerHTML = "";
+    notes.forEach(function (note) {
+        const optionBtn = document.createElement("button");
+        optionBtn.textContent = note.title;
+        optionBtn.onclick = function () {
+            if (note.title === correctNote.title) {
+                quizResult.textContent = "Correct!";
+            } else {
+                quizResult.textContent = "Wrong. Answer: " + correctNote.title;
+            }
+        };
+        quizOptions.appendChild(optionBtn);
+    });
+};
