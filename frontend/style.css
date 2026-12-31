@@ -67,3 +67,6 @@ body.dark section {
     background: #1f2937;
     color: white;
 }
+.hidden {
+    display: none;
+}

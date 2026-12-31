@@ -316,8 +316,24 @@ document.getElementById("loginBtn").onclick = function () {
             localStorage.setItem("userId", d.id);
             localStorage.setItem("userName", d.name);
             authMsg.textContent = "Welcome " + d.name;
+            showApp();
+            loadNotesFromBackend();
         } else {
             authMsg.textContent = d.error;
         }
     });
+};
+function showApp() {
+    const loggedIn = localStorage.getItem("userId");
+    document.getElementById("authSection").classList.toggle("hidden", !!loggedIn);
+    document.getElementById("notesSection").classList.toggle("hidden", !loggedIn);
+    document.getElementById("askSection").classList.toggle("hidden", !loggedIn);
+    document.getElementById("quizSection").classList.toggle("hidden", !loggedIn);
+    document.getElementById("progressSection").classList.toggle("hidden", !loggedIn);
+}
+showApp();
+document.getElementById("logoutBtn").onclick = function () {
+    localStorage.removeItem("userId");
+    localStorage.removeItem("userName");
+    showApp();
 };
