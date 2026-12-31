@@ -350,3 +350,16 @@ pdfInput.addEventListener("change", function () {
         loadNotesFromBackend();
     });
 });
+document.getElementById("sampleBtn").onclick = function () {
+    const samples = [
+        { title: "DBMS", content: "DBMS stores data in tables. SQL is used to query a database." },
+        { title: "Operating System", content: "An operating system manages CPU, memory and files. Process scheduling decides which process runs next." }
+    ];
+    samples.forEach(function (note) {
+        fetch("http://localhost:3000/notes", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ title: note.title, content: note.content, userId: localStorage.getItem("userId") })
+        }).then(function () { loadNotesFromBackend(); });
+    });
+};
