@@ -1,20 +1,23 @@
 # AI-Based Personalized Learning Platform
 
-A full-stack learning platform where students add study notes,
-ask questions from their notes with evidence, and take an
-adaptive quiz that changes level based on their answers.
+A full-stack learning platform where students add study notes, ask questions, get answers with evidence from their notes, take an adaptive quiz, and track their progress based on their answers.
 
 ## Features
-- Add and save study notes in MySQL
-- Ask questions and get answers with evidence from notes
-- Adaptive quiz: correct answers raise the level,
-  wrong answers lower it
-- Progress score and progress bar
+- Add, edit, delete and search notes, saved in MySQL
+- Delete confirmation and clear-all notes
+- Total note count, with date/time and word count for each note
+- Sort notes A-Z, download notes and upload .txt files
+- Ask a question and get answers with evidence from notes
+- Copy answer
+- Adaptive quiz with progress score and progress bar: correct answers raise the level, wrong answers lower it
+- Quiz generated from notes
+- Dark mode
 
 ## Tech Stack
 - Frontend: HTML, CSS, JavaScript
 - Backend: Node.js, Express
 - Database: MySQL
+- Version control: Git
 
 ## How to Run
 1. Create the database and table in MySQL:
