@@ -45,10 +45,10 @@ addBtn.addEventListener("click", function () {
 
     notes.push({ title: title, content: content });
     localStorage.setItem("notes", JSON.stringify(notes));
-    fetch("http://localhost:3000/notes", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ title: title, content: content })
+   fetch("http://localhost:3000/notes", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ title: title, content: content, userId: localStorage.getItem("userId") })
     });
     showNotes();
 
@@ -167,7 +167,7 @@ function updateProgress() {
     progressBar.style.width = percent + "%";
 }
 function loadNotesFromBackend() {
-    fetch("http://localhost:3000/notes")
+    fetch("http://localhost:3000/notes?userId=" + (localStorage.getItem("userId") || 0))
         .then(function (response) {
             return response.json();
         })

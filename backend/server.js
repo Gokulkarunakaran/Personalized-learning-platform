@@ -22,7 +22,7 @@ app.get("/", function (req, res) {
     res.send("Server running");
 });
 app.get("/notes", function (req, res) {
-    db.query("SELECT * FROM notes", function (err, results) {
+    db.query("SELECT * FROM notes WHERE user_id = ? OR user_id IS NULL", [req.query.userId || 0], function (err, results) {
         if (err) {
             res.json({ error: err.message });
         } else {
@@ -33,9 +33,9 @@ app.get("/notes", function (req, res) {
 
 app.post("/notes", function (req, res) {
     const note = req.body;
-    db.query(
-        "INSERT INTO notes (title, content) VALUES (?, ?)",
-        [note.title, note.content],
+   db.query(
+        "INSERT INTO notes (title, content, user_id) VALUES (?, ?, ?)",
+        [note.title, note.content, note.userId || null],
         function (err, result) {
             if (err) {
                 res.json({ error: err.message });
