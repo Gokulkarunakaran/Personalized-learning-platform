@@ -337,3 +337,16 @@ document.getElementById("logoutBtn").onclick = function () {
     localStorage.removeItem("userName");
     showApp();
 };
+const pdfInput = document.getElementById("pdfInput");
+pdfInput.addEventListener("change", function () {
+    const formData = new FormData();
+    formData.append("pdf", pdfInput.files[0]);
+    formData.append("userId", localStorage.getItem("userId"));
+    fetch("http://localhost:3000/upload-pdf", {
+        method: "POST",
+        body: formData
+    }).then(function (r) { return r.json(); }).then(function (d) {
+        alert(d.message || d.error);
+        loadNotesFromBackend();
+    });
+});

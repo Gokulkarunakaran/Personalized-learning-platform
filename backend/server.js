@@ -3,6 +3,9 @@ const express = require("express");
 const cors = require("cors");
 const mysql = require("mysql2");
 const bcrypt = require("bcryptjs");
+const multer = require("multer");
+const pdfParse = require("pdf-parse");
+const upload = multer();
 const db = mysql.createPool({
     host: "localhost",
     user: "root",
@@ -111,6 +114,24 @@ app.post("/login", function (req, res) {
             }
         }
     );
+});
+app.post("/upload-pdf", upload.single("pdf"), async function (req, res) {
+    try {
+        const data = await pdfParse(req.file.buffer);
+        db.query(
+            "INSERT INTO notes (title, content, user_id) VALUES (?, ?, ?)",
+            [req.file.originalname, data.text, req.body.userId || null],
+            function (err, result) {
+                if (err) {
+                    res.json({ error: err.message });
+                } else {
+                    res.json({ message: "PDF saved as note" });
+                }
+            }
+        );
+    } catch (e) {
+        res.json({ error: e.message });
+    }
 });
 app.listen(3000, function () {
     console.log("Server running on http://localhost:3000");
