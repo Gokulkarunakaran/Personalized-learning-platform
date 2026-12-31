@@ -293,3 +293,31 @@ fileInput.onchange = function () {
     };
     reader.readAsText(file);
 };
+const authName = document.getElementById("authName");
+const authEmail = document.getElementById("authEmail");
+const authPassword = document.getElementById("authPassword");
+const authMsg = document.getElementById("authMsg");
+document.getElementById("registerBtn").onclick = function () {
+    fetch("http://localhost:3000/register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: authName.value, email: authEmail.value, password: authPassword.value })
+    }).then(function (r) { return r.json(); }).then(function (d) {
+        authMsg.textContent = d.message || d.error;
+    });
+};
+document.getElementById("loginBtn").onclick = function () {
+    fetch("http://localhost:3000/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: authEmail.value, password: authPassword.value })
+    }).then(function (r) { return r.json(); }).then(function (d) {
+        if (d.id) {
+            localStorage.setItem("userId", d.id);
+            localStorage.setItem("userName", d.name);
+            authMsg.textContent = "Welcome " + d.name;
+        } else {
+            authMsg.textContent = d.error;
+        }
+    });
+};

@@ -2,7 +2,7 @@ process.loadEnvFile();
 const express = require("express");
 const cors = require("cors");
 const mysql = require("mysql2");
-
+const bcrypt = require("bcryptjs");
 const db = mysql.createPool({
     host: "localhost",
     user: "root",
@@ -79,6 +79,38 @@ app.delete("/notes", function (req, res) {
             res.json({ message: "All notes deleted" });
         }
     });
+});
+app.post("/register", async function (req, res) {
+    const hash = await bcrypt.hash(req.body.password, 10);
+    db.query(
+        "INSERT INTO users (name, email, password_hash) VALUES (?, ?, ?)",
+        [req.body.name, req.body.email, hash],
+        function (err, result) {
+            if (err) {
+                res.json({ error: err.message });
+            } else {
+                res.json({ message: "Registered", id: result.insertId });
+            }
+        }
+    );
+});
+app.post("/login", function (req, res) {
+    db.query(
+        "SELECT * FROM users WHERE email = ?",
+        [req.body.email],
+        async function (err, rows) {
+            if (err || rows.length === 0) {
+                res.json({ error: "Invalid email or password" });
+                return;
+            }
+            const ok = await bcrypt.compare(req.body.password, rows[0].password_hash);
+            if (!ok) {
+                res.json({ error: "Invalid email or password" });
+            } else {
+                res.json({ message: "Login success", id: rows[0].id, name: rows[0].name });
+            }
+        }
+    );
 });
 app.listen(3000, function () {
     console.log("Server running on http://localhost:3000");
