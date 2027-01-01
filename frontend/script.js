@@ -1,4 +1,4 @@
-const titleInput = document.getElementById("noteTitle");
+try { process.loadEnvFile(); } catch (e) {}
 const contentInput = document.getElementById("noteContent");
 const addBtn = document.getElementById("addNoteBtn");
 const notesList = document.getElementById("notesList");
