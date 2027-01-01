@@ -70,7 +70,7 @@ askBtn.addEventListener("click", function () {
     let bestSentence = "";
     let bestTitle = "";
     let bestScore = 0;
-
+let results = [];
     notes.forEach(function (note) {
         const sentences = note.content.split(".");
         sentences.forEach(function (sentence) {
@@ -80,19 +80,21 @@ askBtn.addEventListener("click", function () {
                     score = score + 1;
                 }
             });
-
-            if (score > bestScore) {
-                bestScore = score;
-                bestSentence = sentence;
-                bestTitle = note.title;
+if (score > 0) {
+                results.push({ score: score, sentence: sentence, title: note.title });
             }
+              
         });
     });
 
-    if (bestScore === 0) {
+   results.sort(function (a, b) { return b.score - a.score; });
+    if (results.length === 0) {
         answerBox.innerHTML = "<p>This topic is not covered in your notes.</p>";
     } else {
-        answerBox.innerHTML = "<h3>Answer</h3><p>" + bestSentence.trim() + ".</p><p><b>Evidence:</b> " + bestTitle + "</p>";
+        answerBox.innerHTML = "<h3>Answer</h3>";
+        results.slice(0, 3).forEach(function (r) {
+            answerBox.innerHTML += "<p>" + r.sentence.trim() + ".</p><p><b>Evidence:</b> " + r.title + "</p>";
+        });
     }
 });
 const quizLevel = document.getElementById("quizLevel");
