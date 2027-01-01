@@ -133,6 +133,32 @@ app.post("/upload-pdf", upload.single("pdf"), async function (req, res) {
         res.json({ error: e.message });
     }
 });
+app.post("/quiz-score", function (req, res) {
+    db.query(
+        "INSERT INTO quiz_scores (user_id, score, total) VALUES (?, ?, ?)",
+        [req.body.userId || null, req.body.score, req.body.total],
+        function (err, result) {
+            if (err) {
+                res.json({ error: err.message });
+            } else {
+                res.json({ message: "Score saved" });
+            }
+        }
+    );
+});
+app.get("/quiz-score", function (req, res) {
+    db.query(
+        "SELECT score, total FROM quiz_scores WHERE user_id = ? ORDER BY id DESC LIMIT 1",
+        [req.query.userId || 0],
+        function (err, rows) {
+            if (err) {
+                res.json({ error: err.message });
+            } else {
+                res.json(rows[0] || { score: 0, total: 0 });
+            }
+        }
+    );
+});
 app.listen(3000, function () {
     console.log("Server running on http://localhost:3000");
 });

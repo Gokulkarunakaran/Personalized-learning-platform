@@ -165,6 +165,11 @@ function updateProgress() {
         percent = (correctCount / totalCount) * 100;
     }
     progressBar.style.width = percent + "%";
+    fetch("http://localhost:3000/quiz-score", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ userId: localStorage.getItem("userId"), score: correctCount, total: totalCount })
+    });
 }
 function loadNotesFromBackend() {
     fetch("http://localhost:3000/notes?userId=" + (localStorage.getItem("userId") || 0))
@@ -363,3 +368,14 @@ document.getElementById("sampleBtn").onclick = function () {
         }).then(function () { loadNotesFromBackend(); });
     });
 };
+function loadQuizScore() {
+    fetch("http://localhost:3000/quiz-score?userId=" + (localStorage.getItem("userId") || 0))
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+            correctCount = d.score || 0;
+            totalCount = d.total || 0;
+            progressText.textContent = "Quiz score: " + correctCount + " / " + totalCount;
+            progressBar.style.width = totalCount > 0 ? (correctCount / totalCount) * 100 + "%" : "0%";
+        });
+}
+loadQuizScore();
