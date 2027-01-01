@@ -15,7 +15,7 @@ const db = mysql.createPool({
     database: process.env.DB_NAME || "learning_platform",
     port: process.env.DB_PORT || 3306,
     allowPublicKeyRetrieval: true,
-    ssl: process.env.DB_SSL ? { rejectUnauthorized: true } : undefined
+    ssl: process.env.DB_HOST ? { rejectUnauthorized: true } : undefined
 });
 console.log("MySQL pool ready");
 
