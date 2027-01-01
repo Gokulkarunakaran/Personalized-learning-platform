@@ -1,4 +1,5 @@
-process.loadEnvFile();
+try { process.loadEnvFile(); } 
+catch (e) {}
 const express = require("express");
 const cors = require("cors");
 const mysql = require("mysql2");
