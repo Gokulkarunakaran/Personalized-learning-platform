@@ -91,3 +91,5 @@ header {
 body {
     background: #eef2ff;
 }
+* { box-sizing: border-box; }
+main { padding: 12px; }
