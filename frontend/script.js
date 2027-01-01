@@ -66,7 +66,19 @@ askBtn.addEventListener("click", function () {
     const keywords = question.split(" ").filter(function (word) {
         return word.length > 2;
     });
-
+const synonyms = {
+        store: ["stores", "storage", "save", "data"],
+        data: ["information", "records", "tables"],
+        manage: ["manages", "handles", "controls"],
+        query: ["search", "sql", "retrieve"],
+        information: ["data", "tables"],
+        saved: ["stores", "data"]
+    };
+    keywords.slice().forEach(function (word) {
+        if (synonyms[word]) {
+            synonyms[word].forEach(function (s) { keywords.push(s); });
+        }
+    });
     let bestSentence = "";
     let bestTitle = "";
     let bestScore = 0;
