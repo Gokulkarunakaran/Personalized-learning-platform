@@ -6,24 +6,23 @@ const bcrypt = require("bcryptjs");
 const multer = require("multer");
 const pdfParse = require("pdf-parse");
 const upload = multer();
+const path = require("path");
 const db = mysql.createPool({
-    host: "localhost",
-    user: "root",
+    host: process.env.DB_HOST || "localhost",
+    user: process.env.DB_USER || "root",
     password: process.env.DB_PASSWORD,
-    database: "learning_platform",allowPublicKeyRetrieval: true
+    database: process.env.DB_NAME || "learning_platform",
+    port: process.env.DB_PORT || 3306,
+    allowPublicKeyRetrieval: true
 });
-
 console.log("MySQL pool ready");
 
 const app = express();
 app.use(cors());
 app.use(express.json());
-
+app.use(express.static(path.join(__dirname, "../frontend")));
 let notes = [];
 
-app.get("/", function (req, res) {
-    res.send("Server running");
-});
 app.get("/notes", function (req, res) {
     db.query("SELECT * FROM notes WHERE user_id = ? OR user_id IS NULL", [req.query.userId || 0], function (err, results) {
         if (err) {
@@ -159,6 +158,7 @@ app.get("/quiz-score", function (req, res) {
         }
     );
 });
-app.listen(3000, function () {
-    console.log("Server running on http://localhost:3000");
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, function () {
+    console.log("Server running on port " + PORT);
 });

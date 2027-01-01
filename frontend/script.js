@@ -45,7 +45,7 @@ addBtn.addEventListener("click", function () {
 
     notes.push({ title: title, content: content });
     localStorage.setItem("notes", JSON.stringify(notes));
-   fetch("http://localhost:3000/notes", {
+   fetch("/notes", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ title: title, content: content, userId: localStorage.getItem("userId") })
@@ -179,14 +179,14 @@ function updateProgress() {
         percent = (correctCount / totalCount) * 100;
     }
     progressBar.style.width = percent + "%";
-    fetch("http://localhost:3000/quiz-score", {
+    fetch("/quiz-score", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ userId: localStorage.getItem("userId"), score: correctCount, total: totalCount })
     });
 }
 function loadNotesFromBackend() {
-    fetch("http://localhost:3000/notes?userId=" + (localStorage.getItem("userId") || 0))
+    fetch("/notes?userId=" + (localStorage.getItem("userId") || 0))
         .then(function (response) {
             return response.json();
         })
@@ -202,7 +202,7 @@ function deleteNote(id) {
     if (!sure) {
         return;
     }
-    fetch("http://localhost:3000/notes/" + id, {
+    fetch("/notes/" + id, {
         method: "DELETE"
     }).then(function () {
         loadNotesFromBackend();
@@ -217,7 +217,7 @@ function editNote(note) {
     if (newContent === null) {
         return;
     }
-    fetch("http://localhost:3000/notes/" + note.id, {
+    fetch("/notes/" + note.id, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ title: newTitle, content: newContent })
@@ -267,7 +267,7 @@ clearAllBtn.onclick = function () {
     if (!sure) {
         return;
     }
-    fetch("http://localhost:3000/notes", {
+    fetch("/notes", {
         method: "DELETE"
     }).then(function () {
         loadNotesFromBackend();
@@ -302,7 +302,7 @@ fileInput.onchange = function () {
     const file = fileInput.files[0];
     const reader = new FileReader();
     reader.onload = function () {
-        fetch("http://localhost:3000/notes", {
+        fetch("/notes", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ title: file.name, content: reader.result })
@@ -317,7 +317,7 @@ const authEmail = document.getElementById("authEmail");
 const authPassword = document.getElementById("authPassword");
 const authMsg = document.getElementById("authMsg");
 document.getElementById("registerBtn").onclick = function () {
-    fetch("http://localhost:3000/register", {
+    fetch("/register", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name: authName.value, email: authEmail.value, password: authPassword.value })
@@ -326,7 +326,7 @@ document.getElementById("registerBtn").onclick = function () {
     });
 };
 document.getElementById("loginBtn").onclick = function () {
-    fetch("http://localhost:3000/login", {
+    fetch("/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email: authEmail.value, password: authPassword.value })
@@ -361,7 +361,7 @@ pdfInput.addEventListener("change", function () {
     const formData = new FormData();
     formData.append("pdf", pdfInput.files[0]);
     formData.append("userId", localStorage.getItem("userId"));
-    fetch("http://localhost:3000/upload-pdf", {
+    fetch("/upload-pdf", {
         method: "POST",
         body: formData
     }).then(function (r) { return r.json(); }).then(function (d) {
@@ -375,7 +375,7 @@ document.getElementById("sampleBtn").onclick = function () {
         { title: "Operating System", content: "An operating system manages CPU, memory and files. Process scheduling decides which process runs next." }
     ];
     samples.forEach(function (note) {
-        fetch("http://localhost:3000/notes", {
+        fetch("/notes", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ title: note.title, content: note.content, userId: localStorage.getItem("userId") })
@@ -383,7 +383,7 @@ document.getElementById("sampleBtn").onclick = function () {
     });
 };
 function loadQuizScore() {
-    fetch("http://localhost:3000/quiz-score?userId=" + (localStorage.getItem("userId") || 0))
+    fetch("/quiz-score?userId=" + (localStorage.getItem("userId") || 0))
         .then(function (r) { return r.json(); })
         .then(function (d) {
             correctCount = d.score || 0;
