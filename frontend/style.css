@@ -70,3 +70,24 @@ body.dark section {
 .hidden {
     display: none;
 }
+section {
+    border-radius: 16px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+button {
+    transition: 0.2s;
+}
+button:hover {
+    background: #1d4ed8;
+}
+input, textarea {
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+}
+header {
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+    padding: 28px 16px;
+}
+body {
+    background: #eef2ff;
+}
