@@ -306,6 +306,8 @@ fileInput.onchange = function () {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ title: file.name, content: reader.result })
+            ,userId:
+            localStorage.getItem("userId")
         }).then(function () {
             loadNotesFromBackend();
         });
