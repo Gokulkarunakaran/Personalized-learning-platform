@@ -369,11 +369,12 @@ pdfInput.addEventListener("change", function () {
         loadNotesFromBackend();
     });
 });
-if (notes.some(function (n) { return n.title === "DBMS"; })) {
+
+document.getElementById("sampleBtn").onclick = function () {
+    if (notes.some(function (n) { return n.title === "DBMS"; })) {
     alert("Sample notes already added");
     return;
 }
-document.getElementById("sampleBtn").onclick = function () {
     const samples = [
         { title: "DBMS", content: "DBMS stores data in tables. SQL is used to query a database." },
         { title: "Operating System", content: "An operating system manages CPU, memory and files. Process scheduling decides which process runs next." }
