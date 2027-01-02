@@ -63,7 +63,11 @@ showNotes();
 const questionInput = document.getElementById("questionInput");
 const askBtn = document.getElementById("askBtn");
 const answerBox = document.getElementById("answerBox");
-
+questionInput.addEventListener("Keydown", function (e) {
+    if (e.key === "Enter") {
+        askBtn.click();
+    }
+})
 askBtn.addEventListener("click", function () {
     const question = questionInput.value.toLowerCase();
     const keywords = question.split(" ").filter(function (word) {
