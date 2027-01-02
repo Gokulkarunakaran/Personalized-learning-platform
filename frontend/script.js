@@ -267,7 +267,7 @@ clearAllBtn.onclick = function () {
     if (!sure) {
         return;
     }
-    fetch("/notes", {
+    fetch("/notes?userId=" + localStorage.getItem("userId"), {   
         method: "DELETE"
     }).then(function () {
         loadNotesFromBackend();

@@ -76,7 +76,7 @@ app.put("/notes/:id", function (req, res) {
     );
 });
 app.delete("/notes", function (req, res) {
-    db.query("DELETE FROM notes", function (err, result) {
+    db.query("DELETE FROM notes WHERE user_id = ?", [req.query.userId || 0], function (err, result) {
         if (err) {
             res.json({ error: err.message });
         } else {
