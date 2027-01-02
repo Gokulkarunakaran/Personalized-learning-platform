@@ -351,6 +351,7 @@ function showApp() {
     document.getElementById("askSection").classList.toggle("hidden", !loggedIn);
     document.getElementById("quizSection").classList.toggle("hidden", !loggedIn);
     document.getElementById("progressSection").classList.toggle("hidden", !loggedIn);
+    document.getElementById("WelcomeText").textContent = loggedIn ? "Welcome, " + localStorage.getItem("userName"): "";
 }
 showApp();
 document.getElementById("logoutBtn").onclick = function () {
