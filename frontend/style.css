@@ -93,3 +93,10 @@ body {
 }
 * { box-sizing: border-box; }
 main { padding: 12px; }
+@media (max-width: 600px) {
+    header { padding: 18px 10px; }
+    h1 { font-size: 24px; }
+    h2 { font-size: 19px; }
+    section { padding: 14px; }
+    button { padding: 9px 12px; }
+}
