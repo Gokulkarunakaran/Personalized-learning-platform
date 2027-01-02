@@ -9,6 +9,9 @@ function showNotes(list) {
     const showList = list || notes;
     document.getElementById("noteCount").textContent = "Total notes: " + notes.length;
     notesList.innerHTML = "";
+    if (showList.length === 0) { 
+        notesList.innerHTML = "<p>No notes yet. Add your first note.</p>";
+    }
     showList.forEach(function (note) {
         const noteDiv = document.createElement("div");
         noteDiv.innerHTML = "<h3>" + note.title + "</h3><p>" + note.content + "</p>";
